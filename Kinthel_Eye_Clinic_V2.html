@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kinthel Eye Clinic – Precision Vision Care, Lagos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --black:   #040810;
+  --deep:    #070F1C;
+  --navy:    #0B1828;
+  --glass:   rgba(255,255,255,0.04);
+  --border:  rgba(255,255,255,0.07);
+  --ice:     #A8D8EA;
+  --cyan:    #00C8E0;
+  --electric:#00E5FF;
+  --white:   #F0F6FF;
+  --dim:     rgba(240,246,255,0.55);
+  --dimmer:  rgba(240,246,255,0.35);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cursor {
+  position: fixed; top:0; left:0; pointer-events:none; z-index:9999;
+  width:12px; height:12px; border-radius:50%;
+  background: var(--electric);
+  box-shadow: 0 0 20px var(--electric), 0 0 40px rgba(0,229,255,0.4);
+  transform: translate(-50%,-50%);
+  transition: width .2s, height .2s, opacity .2s;
+}
+#cursor-ring {
+  position: fixed; top:0; left:0; pointer-events:none; z-index:9998;
+  width:40px; height:40px; border-radius:50%;
+  border: 1px solid rgba(0,229,255,0.4);
+  transform: translate(-50%,-50%);
+  transition: transform .1s ease-out, width .3s, height .3s;
+}
+body:hover #cursor { opacity:1; }
+
+/* ── CANVAS BACKGROUND ── */
+#bg-canvas {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  z-index:0; pointer-events:none; opacity:0.6;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 22px 6%;
+  background: linear-gradient(180deg, rgba(4,8,16,0.95) 0%, transparent 100%);
+  animation: fadeDown .8s ease both;
+}
+.logo {
+  display:flex; align-items:center; gap:14px;
+}
+.logo-iris {
+  width:44px; height:44px; border-radius:50%; position:relative;
+  background: radial-gradient(circle at 38% 38%,
+    #0B3A4A 0%, #051828 40%, #020C18 100%);
+  border: 1.5px solid rgba(0,200,224,0.3);
+  box-shadow: 0 0 20px rgba(0,200,224,0.2), inset 0 0 15px rgba(0,0,0,0.8);
+  overflow:hidden;
+  animation: irisBreath 4s ease-in-out infinite;
+}
+.logo-iris::after {
+  content:'';
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:18px; height:18px; border-radius:50%;
+  background: radial-gradient(circle at 35% 35%,#1A4A5A,#000);
+  box-shadow: 0 0 8px rgba(0,229,255,0.4);
+}
+.logo-iris::before {
+  content:'';
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:6px; height:6px; border-radius:50%;
+  background: white; z-index:2;
+  box-shadow: 0 0 6px white;
+}
+.logo-text {
+  font-family:'Libre Baskerville', serif;
+  font-size:1.1rem; color:var(--white); letter-spacing:0.5px; line-height:1.15;
+}
+.logo-text span {
+  display:block; font-family:'DM Sans',sans-serif;
+  font-size:.6rem; color:var(--cyan); letter-spacing:3px; font-weight:500;
+  text-transform:uppercase; margin-top:2px;
+}
+.nav-links { display:flex; gap:36px; list-style:none; }
+.nav-links a {
+  color:var(--dimmer); text-decoration:none; font-size:.82rem;
+  letter-spacing:1.5px; text-transform:uppercase; font-weight:400;
+  transition: color .25s;
+}
+.nav-links a:hover { color:var(--electric); }
+.nav-cta {
+  border: 1px solid rgba(0,229,255,0.4); color:var(--electric);
+  padding:10px 26px; border-radius:2px; font-size:.78rem;
+  font-weight:500; text-decoration:none; letter-spacing:2px; text-transform:uppercase;
+  transition: background .25s, color .25s, box-shadow .25s;
+}
+.nav-cta:hover {
+  background:var(--electric); color:var(--black);
+  box-shadow: 0 0 30px rgba(0,229,255,0.3);
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; position:relative; z-index:1;
+  display:flex; align-items:center;
+  padding: 0 6%;
+  overflow:hidden;
+}
+.hero-inner {
+  max-width:1300px; margin:0 auto; width:100%;
+  display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+}
+
+/* Giant eye visual */
+.eye-stage {
+  position:relative; display:flex; justify-content:center; align-items:center;
+  animation: fadeUp .9s .3s both;
+}
+.eye-glow-ring {
+  position:absolute;
+  width:520px; height:520px; border-radius:50%;
+  background: radial-gradient(circle, rgba(0,200,224,0.12) 0%, transparent 65%);
+  animation: pulseRing 4s ease-in-out infinite;
+}
+.eye-glow-ring-2 {
+  position:absolute;
+  width:380px; height:380px; border-radius:50%;
+  background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 65%);
+  animation: pulseRing 4s ease-in-out infinite reverse;
+}
+.eye-svg-wrap {
+  position:relative; z-index:2;
+  width:320px; height:320px;
+  filter: drop-shadow(0 0 40px rgba(0,200,224,0.3));
+}
+svg.eye-svg {
+  width:100%; height:100%; overflow:visible;
+}
+
+/* Scan line over eye */
+.scan-line {
+  position:absolute; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, transparent, var(--electric), transparent);
+  opacity:0.7; z-index:3;
+  animation: scanMove 3s ease-in-out infinite;
+}
+.eye-data-tags {
+  position:absolute; inset:0; z-index:4;
+}
+.data-tag {
+  position:absolute; display:flex; align-items:center; gap:8px;
+  font-size:.65rem; color:var(--cyan); letter-spacing:1.5px; text-transform:uppercase;
+  opacity:0; animation: tagFade 1s ease forwards;
+}
+.data-tag::before {
+  content:''; width:30px; height:1px; background:var(--cyan);
+}
+.dt1 { top:20%; left:-80px; animation-delay:1.5s; }
+.dt2 { top:50%; left:-90px; animation-delay:1.8s; }
+.dt3 { bottom:20%; left:-70px; animation-delay:2.1s; }
+.dt4 { top:20%; right:-80px; animation-delay:1.6s; flex-direction:row-reverse; }
+.dt4::before { transform:scaleX(-1); }
+.dt5 { bottom:25%; right:-90px; animation-delay:2s; flex-direction:row-reverse; }
+.dt5::before { transform:scaleX(-1); }
+
+/* Hero text */
+.hero-text { animation: fadeUp .9s .1s both; }
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:12px;
+  font-size:.68rem; color:var(--cyan); letter-spacing:3px; text-transform:uppercase;
+  margin-bottom:28px;
+}
+.hero-eyebrow::before {
+  content:''; width:40px; height:1px; background:var(--cyan);
+}
+.hero h1 {
+  font-family:'Bebas Neue', sans-serif;
+  font-size: clamp(4.5rem, 8vw, 8rem);
+  line-height:.95; color:var(--white);
+  margin-bottom:28px; letter-spacing:2px;
+}
+.hero h1 .accent { color:var(--electric); }
+.hero h1 .italic {
+  font-family:'Libre Baskerville', serif;
+  font-style:italic; font-size:0.7em; color:var(--ice);
+  letter-spacing:0; display:block;
+}
+.hero-desc {
+  font-size:.98rem; color:var(--dim);
+  line-height:1.85; max-width:440px; font-weight:300;
+  margin-bottom:44px; border-left:1px solid rgba(0,200,224,0.3);
+  padding-left:20px;
+}
+.hero-btns { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:50px; }
+.btn-electric {
+  background:var(--electric); color:var(--black);
+  padding:15px 36px; font-weight:700; text-decoration:none;
+  font-size:.82rem; letter-spacing:2px; text-transform:uppercase;
+  transition:box-shadow .25s, transform .25s;
+}
+.btn-electric:hover {
+  box-shadow:0 0 40px rgba(0,229,255,0.5);
+  transform:translateY(-2px);
+}
+.btn-line {
+  border:1px solid var(--border); color:var(--dim);
+  padding:15px 32px; font-weight:400; text-decoration:none;
+  font-size:.82rem; letter-spacing:2px; text-transform:uppercase;
+  transition:border-color .25s, color .25s;
+}
+.btn-line:hover { border-color:var(--electric); color:var(--electric); }
+
+.hero-metrics {
+  display:flex; gap:0;
+}
+.metric {
+  padding:0 28px 0 0; border-right:1px solid var(--border);
+  margin-right:28px;
+}
+.metric:last-child { border:none; margin:0; }
+.metric-num {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.8rem; color:var(--white); letter-spacing:2px; line-height:1;
+}
+.metric-num span { font-size:1.6rem; color:var(--cyan); }
+.metric-lbl {
+  font-size:.65rem; color:var(--dimmer); letter-spacing:2px;
+  text-transform:uppercase; margin-top:4px;
+}
+
+/* ── SERVICES ── */
+.services {
+  padding:120px 6%; position:relative; z-index:1;
+  background: linear-gradient(180deg, var(--black) 0%, var(--deep) 100%);
+}
+.services-header {
+  display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:end;
+  margin-bottom:70px;
+}
+.tag-line {
+  font-size:.68rem; color:var(--cyan); letter-spacing:3px;
+  text-transform:uppercase; display:flex; align-items:center; gap:12px;
+  margin-bottom:16px;
+}
+.tag-line::after { content:''; flex:1; height:1px; background:rgba(0,200,224,0.3); }
+.services-header h2 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.8rem,5vw,5.5rem); line-height:.95; letter-spacing:2px;
+}
+.services-header p {
+  color:var(--dim); line-height:1.8; font-size:.95rem; font-weight:300; align-self:end;
+}
+.svc-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.svc-card {
+  background:var(--deep); padding:40px 32px;
+  position:relative; overflow:hidden;
+  transition:background .35s;
+  cursor:pointer;
+}
+.svc-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--electric));
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .4s ease;
+}
+.svc-card:hover { background:var(--navy); }
+.svc-card:hover::before { transform:scaleX(1); }
+.svc-num {
+  font-family:'Bebas Neue',sans-serif; font-size:3.5rem;
+  color:rgba(0,200,224,0.1); line-height:1; margin-bottom:16px;
+  transition:color .35s;
+}
+.svc-card:hover .svc-num { color:rgba(0,200,224,0.25); }
+.svc-icon { font-size:1.8rem; margin-bottom:16px; }
+.svc-title {
+  font-family:'Libre Baskerville',serif;
+  font-size:1.15rem; color:var(--white); margin-bottom:12px;
+}
+.svc-desc {
+  font-size:.85rem; color:var(--dimmer); line-height:1.7; font-weight:300;
+}
+.svc-arrow {
+  position:absolute; bottom:28px; right:28px;
+  color:var(--cyan); font-size:1rem; opacity:0;
+  transform:translateX(-10px); transition:opacity .3s, transform .3s;
+}
+.svc-card:hover .svc-arrow { opacity:1; transform:translateX(0); }
+
+/* ── WHY US ── */
+.why {
+  padding:120px 6%; z-index:1; position:relative;
+  background:var(--deep);
+}
+.why-inner {
+  max-width:1200px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:center;
+}
+.why-visual { position:relative; }
+.why-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:16px;
+}
+.why-tile {
+  background:var(--glass); border:1px solid var(--border);
+  border-radius:4px; padding:28px 22px;
+  transition:border-color .3s, background .3s;
+}
+.why-tile:hover {
+  border-color:rgba(0,200,224,0.3);
+  background:rgba(0,200,224,0.04);
+}
+.why-tile-icon { font-size:1.6rem; margin-bottom:12px; }
+.why-tile-num {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.2rem; color:var(--electric); letter-spacing:1px; line-height:1;
+}
+.why-tile-lbl {
+  font-size:.72rem; color:var(--dimmer); letter-spacing:1.5px;
+  text-transform:uppercase; margin-top:4px;
+}
+.why-text h2 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,4vw,4.5rem); line-height:.95;
+  letter-spacing:2px; margin-bottom:28px;
+}
+.why-text p {
+  color:var(--dim); line-height:1.9; font-size:.95rem;
+  font-weight:300; margin-bottom:20px;
+}
+.why-list { list-style:none; display:flex; flex-direction:column; gap:14px; margin-bottom:36px; }
+.why-list li {
+  display:flex; align-items:flex-start; gap:14px;
+  font-size:.9rem; color:var(--dim); font-weight:300; line-height:1.5;
+}
+.wl-dot {
+  width:20px; height:20px; border-radius:50%;
+  border:1px solid var(--cyan); display:flex; align-items:center;
+  justify-content:center; flex-shrink:0; margin-top:2px;
+  font-size:.6rem; color:var(--cyan);
+}
+
+/* ── HOURS ── */
+.hours {
+  padding:120px 6%; z-index:1; position:relative;
+  background: linear-gradient(180deg, var(--deep) 0%, var(--black) 100%);
+}
+.hours-inner {
+  max-width:1200px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1.2fr; gap:80px; align-items:start;
+}
+.hours h2 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,5vw,5.5rem); line-height:.95; letter-spacing:2px;
+  margin-bottom:30px;
+}
+.hours h2 em { color:var(--cyan); font-style:normal; }
+.hours-contact { display:flex; flex-direction:column; gap:18px; margin-top:36px; }
+.hc-item {
+  display:flex; align-items:center; gap:16px;
+  padding:16px 0; border-bottom:1px solid var(--border);
+}
+.hc-icon {
+  width:42px; height:42px; border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; flex-shrink:0;
+  background:var(--glass);
+}
+.hc-label { font-size:.65rem; color:var(--dimmer); letter-spacing:2px; text-transform:uppercase; }
+.hc-val { font-size:.95rem; color:var(--white); margin-top:3px; }
+.hours-schedule {
+  display:flex; flex-direction:column; gap:0;
+  border:1px solid var(--border);
+}
+.h-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 28px; border-bottom:1px solid var(--border);
+  transition:background .25s;
+}
+.h-row:last-child { border-bottom:none; }
+.h-row:hover { background:var(--glass); }
+.h-day { font-size:.88rem; color:var(--dim); letter-spacing:.5px; }
+.h-time {
+  font-size:.88rem; font-weight:500;
+  display:flex; align-items:center; gap:8px;
+}
+.h-time.open { color:var(--electric); }
+.h-time.open::before {
+  content:''; width:6px; height:6px; border-radius:50%;
+  background:var(--electric); box-shadow:0 0 8px var(--electric);
+}
+.h-time.closed { color:rgba(255,255,255,0.2); }
+.h-time.closed::before { content:''; width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.15); }
+
+/* ── APPOINTMENT ── */
+.appointment {
+  padding:120px 6%; z-index:1; position:relative;
+  background:var(--black);
+}
+.appt-inner { max-width:760px; margin:0 auto; }
+.appt-top {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  margin-bottom:56px; border-bottom:1px solid var(--border); padding-bottom:36px;
+}
+.appt-top h2 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,5vw,5.5rem); line-height:.95; letter-spacing:2px;
+}
+.appt-top p { color:var(--dim); font-size:.88rem; max-width:240px; text-align:right; line-height:1.7; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.fg {
+  display:flex; flex-direction:column; gap:8px;
+}
+.fg.full { grid-column:1/-1; }
+.fg label {
+  font-size:.65rem; color:var(--cyan); letter-spacing:2.5px; text-transform:uppercase; font-weight:500;
+}
+.fg input, .fg select, .fg textarea {
+  background:var(--glass); border:1px solid var(--border);
+  padding:14px 18px; color:var(--white); font-family:'DM Sans',sans-serif;
+  font-size:.9rem; outline:none; border-radius:2px;
+  transition:border-color .25s, background .25s;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color:rgba(0,229,255,0.5); background:rgba(0,229,255,0.03);
+}
+.fg input::placeholder, .fg textarea::placeholder { color:var(--dimmer); }
+.fg select option { background:var(--deep); }
+.fg textarea { resize:none; height:100px; }
+.form-submit-row {
+  grid-column:1/-1; margin-top:10px;
+  display:flex; align-items:center; gap:24px;
+}
+.submit-btn {
+  flex:1; padding:17px; border:none; cursor:pointer;
+  background:var(--electric); color:var(--black);
+  font-family:'DM Sans',sans-serif; font-size:.82rem;
+  font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+  transition:box-shadow .25s, transform .25s;
+}
+.submit-btn:hover {
+  box-shadow:0 0 40px rgba(0,229,255,0.4);
+  transform:translateY(-2px);
+}
+.form-note { font-size:.75rem; color:var(--dimmer); line-height:1.6; }
+
+/* ── FAQ ── */
+.faq {
+  padding:100px 6%; z-index:1; position:relative;
+  background: linear-gradient(180deg, var(--black) 0%, var(--deep) 100%);
+}
+.faq-inner { max-width:800px; margin:0 auto; }
+.faq-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:56px; }
+.faq-header h2 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,4vw,4rem); letter-spacing:2px; line-height:1;
+}
+.faq-header p { color:var(--dimmer); font-size:.85rem; max-width:200px; text-align:right; line-height:1.6; }
+.faq-item {
+  border-bottom:1px solid var(--border); overflow:hidden;
+}
+.faq-q {
+  padding:24px 0; display:flex; justify-content:space-between; align-items:center;
+  cursor:pointer; transition:color .25s;
+}
+.faq-q:hover { color:var(--electric); }
+.faq-q-text { font-size:.95rem; font-weight:400; letter-spacing:.3px; }
+.faq-toggle {
+  width:28px; height:28px; border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:.85rem; color:var(--cyan); flex-shrink:0;
+  transition:background .25s, border-color .25s, transform .3s;
+}
+.faq-item.open .faq-toggle {
+  background:var(--electric); border-color:var(--electric);
+  color:var(--black); transform:rotate(45deg);
+}
+.faq-a {
+  font-size:.88rem; color:var(--dimmer); line-height:1.8; font-weight:300;
+  max-height:0; overflow:hidden; transition:max-height .4s ease, padding .3s;
+  padding:0;
+}
+.faq-item.open .faq-a { max-height:200px; padding-bottom:22px; }
+
+/* ── FOOTER ── */
+footer {
+  padding:70px 6% 36px; z-index:1; position:relative;
+  background:var(--deep);
+  border-top:1px solid var(--border);
+}
+.footer-top {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px;
+  margin-bottom:50px;
+}
+.footer-logo-text {
+  font-family:'Libre Baskerville',serif;
+  font-size:1.3rem; color:var(--white); margin-bottom:14px;
+}
+.footer-brand p {
+  font-size:.83rem; color:var(--dimmer); line-height:1.8; font-weight:300; max-width:280px;
+}
+.footer-col h4 {
+  font-size:.65rem; color:var(--cyan); letter-spacing:2.5px;
+  text-transform:uppercase; margin-bottom:18px;
+}
+.footer-col a {
+  display:block; color:var(--dimmer); text-decoration:none;
+  font-size:.83rem; margin-bottom:10px; font-weight:300; transition:color .2s;
+}
+.footer-col a:hover { color:var(--electric); }
+.footer-bottom {
+  border-top:1px solid var(--border); padding-top:26px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:.75rem; color:var(--dimmer);
+}
+.footer-bottom .built { color:var(--cyan); }
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity:0; transform:translateY(40px);
+  transition:opacity .8s ease, transform .8s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown { from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);} }
+@keyframes fadeUp   { from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);} }
+@keyframes pulseRing {
+  0%,100%{transform:scale(1);opacity:0.6;}
+  50%{transform:scale(1.08);opacity:1;}
+}
+@keyframes irisBreath {
+  0%,100%{box-shadow:0 0 20px rgba(0,200,224,0.2),inset 0 0 15px rgba(0,0,0,0.8);}
+  50%{box-shadow:0 0 35px rgba(0,200,224,0.4),inset 0 0 15px rgba(0,0,0,0.8);}
+}
+@keyframes scanMove {
+  0%{top:-5%;opacity:0;} 10%{opacity:0.7;}
+  90%{opacity:0.7;} 100%{top:105%;opacity:0;}
+}
+@keyframes tagFade { from{opacity:0;transform:translateX(-10px);}to{opacity:1;transform:translateX(0);} }
+@keyframes rotate360 { from{transform:rotate(0deg);}to{transform:rotate(360deg);} }
+
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;}
+  .eye-stage{display:none;}
+  .svc-grid{grid-template-columns:1fr 1fr;}
+  .why-inner{grid-template-columns:1fr;}
+  .hours-inner{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .appt-top{flex-direction:column;align-items:flex-start;gap:12px;}
+  .appt-top p{text-align:left;max-width:100%;}
+  .faq-header{flex-direction:column;align-items:flex-start;gap:10px;}
+  .faq-header p{text-align:left;max-width:100%;}
+  .services-header{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .svc-grid{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .hero-metrics{flex-wrap:wrap;gap:20px;}
+  .metric{border:none;padding:0;}
+  .footer-top{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Particle canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-iris"></div>
+    <div class="logo-text">Kinthel Eye Clinic<span>Precision Vision · Lagos</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#appointment" class="nav-cta">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Lagos Eye Care Specialists</div>
+      <h1>
+        SEE THE<br/>
+        <span class="accent">WORLD</span><br/>
+        <span class="italic">differently.</span>
+      </h1>
+      <p class="hero-desc">
+        Precision diagnostics. Compassionate care. Cutting-edge technology.
+        Kinthel Eye Clinic delivers world-class vision care to Lagos — tailored
+        personally to you.
+      </p>
+      <div class="hero-btns">
+        <a href="#appointment" class="btn-electric">Book Appointment</a>
+        <a href="#services" class="btn-line">Explore Services</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric">
+          <div class="metric-num">5K<span>+</span></div>
+          <div class="metric-lbl">Patients Treated</div>
+        </div>
+        <div class="metric">
+          <div class="metric-num">10<span>+</span></div>
+          <div class="metric-lbl">Years in Lagos</div>
+        </div>
+        <div class="metric">
+          <div class="metric-num">98<span>%</span></div>
+          <div class="metric-lbl">Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="eye-stage">
+      <div class="eye-glow-ring"></div>
+      <div class="eye-glow-ring-2"></div>
+
+      <!-- Animated SVG Eye -->
+      <div class="eye-svg-wrap">
+        <div class="scan-line"></div>
+        <svg class="eye-svg" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="irisGrad" cx="40%" cy="40%">
+              <stop offset="0%" stop-color="#1A5C72"/>
+              <stop offset="40%" stop-color="#0A2E42"/>
+              <stop offset="100%" stop-color="#020C18"/>
+            </radialGradient>
+            <radialGradient id="pupilGrad" cx="35%" cy="35%">
+              <stop offset="0%" stop-color="#0A1A28"/>
+              <stop offset="100%" stop-color="#000"/>
+            </radialGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <clipPath id="eyeClip">
+              <ellipse cx="160" cy="160" rx="148" ry="80"/>
+            </clipPath>
+          </defs>
+
+          <!-- Eye white -->
+          <ellipse cx="160" cy="160" rx="148" ry="80" fill="#0B1828" stroke="rgba(0,200,224,0.2)" stroke-width="1"/>
+
+          <!-- Iris -->
+          <circle cx="160" cy="160" r="72" fill="url(#irisGrad)" clip-path="url(#eyeClip)" filter="url(#glow)"/>
+
+          <!-- Iris texture rings -->
+          <circle cx="160" cy="160" r="72" fill="none" stroke="rgba(0,180,200,0.08)" stroke-width="2" clip-path="url(#eyeClip)"/>
+          <circle cx="160" cy="160" r="58" fill="none" stroke="rgba(0,180,200,0.06)" stroke-width="1.5" clip-path="url(#eyeClip)"/>
+          <circle cx="160" cy="160" r="44" fill="none" stroke="rgba(0,180,200,0.08)" stroke-width="1" clip-path="url(#eyeClip)"/>
+
+          <!-- Iris fiber lines (radiating) -->
+          <g clip-path="url(#eyeClip)" opacity="0.15" stroke="rgba(0,200,224,0.6)" stroke-width="0.5">
+            <line x1="160" y1="90" x2="160" y2="134"/>
+            <line x1="160" y1="186" x2="160" y2="230"/>
+            <line x1="90" y1="160" x2="134" y2="160"/>
+            <line x1="186" y1="160" x2="230" y2="160"/>
+            <line x1="111" y1="111" x2="135" y2="135"/>
+            <line x1="185" y1="185" x2="209" y2="209"/>
+            <line x1="209" y1="111" x2="185" y2="135"/>
+            <line x1="135" y1="185" x2="111" y2="209"/>
+          </g>
+
+          <!-- Pupil -->
+          <circle cx="160" cy="160" r="34" fill="url(#pupilGrad)" clip-path="url(#eyeClip)"/>
+          <circle cx="160" cy="160" r="34" fill="none" stroke="rgba(0,229,255,0.15)" stroke-width="1" clip-path="url(#eyeClip)"/>
+
+          <!-- Catchlight -->
+          <ellipse cx="148" cy="148" rx="9" ry="6" fill="rgba(255,255,255,0.85)" clip-path="url(#eyeClip)"/>
+          <circle cx="168" cy="166" r="3" fill="rgba(255,255,255,0.3)" clip-path="url(#eyeClip)"/>
+
+          <!-- Cyan glow ring around iris -->
+          <circle cx="160" cy="160" r="74" fill="none" stroke="rgba(0,229,255,0.3)" stroke-width="1.5" clip-path="url(#eyeClip)" filter="url(#glow)"/>
+
+          <!-- Eyelid lines -->
+          <path d="M12,160 Q80,70 160,68 Q240,70 308,160" fill="none" stroke="rgba(0,200,224,0.4)" stroke-width="1.5"/>
+          <path d="M12,160 Q80,250 160,252 Q240,250 308,160" fill="none" stroke="rgba(0,200,224,0.4)" stroke-width="1.5"/>
+
+          <!-- Corner eye details -->
+          <circle cx="13" cy="160" r="4" fill="rgba(0,200,224,0.3)"/>
+          <circle cx="307" cy="160" r="4" fill="rgba(0,200,224,0.3)"/>
+
+          <!-- Outer decorative ring -->
+          <circle cx="160" cy="160" r="154" fill="none" stroke="rgba(0,200,224,0.06)" stroke-width="1" stroke-dasharray="4 6"/>
+        </svg>
+
+        <!-- Data tags -->
+        <div class="eye-data-tags">
+          <div class="data-tag dt1">Visual Acuity</div>
+          <div class="data-tag dt2">IOP: Normal</div>
+          <div class="data-tag dt3">Retinal Scan</div>
+          <div class="data-tag dt4">Corneal Map</div>
+          <div class="data-tag dt5">Lens Focus</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="tag-line">Our Expertise</div>
+      <h2>WHAT<br/>WE TREAT</h2>
+    </div>
+    <p>Every service is delivered with precision instruments and the highest standard of clinical care — because your vision deserves nothing less.</p>
+  </div>
+  <div class="svc-grid reveal">
+    <div class="svc-card">
+      <div class="svc-num">01</div>
+      <div class="svc-icon">🔬</div>
+      <div class="svc-title">Comprehensive Eye Exam</div>
+      <div class="svc-desc">Full diagnostic assessment including visual acuity, refraction, pressure check, and slit-lamp examination. The gold standard in eye care.</div>
+      <div class="svc-arrow">→</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">02</div>
+      <div class="svc-icon">👓</div>
+      <div class="svc-title">Prescription Eyewear</div>
+      <div class="svc-desc">Precision-fitted glasses and contact lenses with a curated frame collection. We match your prescription to your face, lifestyle, and aesthetic.</div>
+      <div class="svc-arrow">→</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">03</div>
+      <div class="svc-icon">📊</div>
+      <div class="svc-title">Glaucoma Screening</div>
+      <div class="svc-desc">Advanced intraocular pressure monitoring and optic nerve imaging to detect and manage glaucoma before it steals your sight.</div>
+      <div class="svc-arrow">→</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">04</div>
+      <div class="svc-icon">🧬</div>
+      <div class="svc-title">Retinal Examination</div>
+      <div class="svc-desc">Dilated fundus examination and digital retinal photography to detect diabetic retinopathy, macular degeneration, and other conditions.</div>
+      <div class="svc-arrow">→</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">05</div>
+      <div class="svc-icon">👶</div>
+      <div class="svc-title">Paediatric Eye Care</div>
+      <div class="svc-desc">Child-friendly vision assessments from infancy onwards. Amblyopia, strabismus, and refractive errors caught and treated early.</div>
+      <div class="svc-arrow">→</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">06</div>
+      <div class="svc-icon">💧</div>
+      <div class="svc-title">Dry Eye Management</div>
+      <div class="svc-desc">Diagnosis and personalised treatment plans for chronic dry eye syndrome — from medicated drops to advanced therapeutic options.</div>
+      <div class="svc-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="why-inner">
+    <div class="why-visual reveal">
+      <div class="why-grid">
+        <div class="why-tile">
+          <div class="why-tile-icon">🏅</div>
+          <div class="why-tile-num">10+</div>
+          <div class="why-tile-lbl">Years of Excellence</div>
+        </div>
+        <div class="why-tile">
+          <div class="why-tile-icon">👁️</div>
+          <div class="why-tile-num">5K+</div>
+          <div class="why-tile-lbl">Patients Helped</div>
+        </div>
+        <div class="why-tile">
+          <div class="why-tile-icon">🔬</div>
+          <div class="why-tile-num">6+</div>
+          <div class="why-tile-lbl">Specialist Services</div>
+        </div>
+        <div class="why-tile">
+          <div class="why-tile-icon">⚡</div>
+          <div class="why-tile-num">98%</div>
+          <div class="why-tile-lbl">Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+    <div class="why-text reveal">
+      <div class="tag-line">Why Kinthel</div>
+      <h2>CLINICAL PRECISION.<br/>HUMAN CARE.</h2>
+      <p>We combine modern diagnostic technology with genuine compassion — because good eye care is about seeing the person, not just the eye.</p>
+      <ul class="why-list">
+        <li><div class="wl-dot">✓</div> Board-certified optometrists & ophthalmologists</li>
+        <li><div class="wl-dot">✓</div> Modern slit-lamp and digital retinal imaging</li>
+        <li><div class="wl-dot">✓</div> Full children's & adult services under one roof</li>
+        <li><div class="wl-dot">✓</div> Same-day appointments available</li>
+        <li><div class="wl-dot">✓</div> No referral required — walk-ins welcome</li>
+      </ul>
+      <a href="#appointment" class="btn-electric">Book Your Exam</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours" id="hours">
+  <div class="hours-inner">
+    <div class="reveal">
+      <div class="tag-line">Find Us</div>
+      <h2>VISIT <em>US</em><br/>IN LAGOS</h2>
+      <p style="color:var(--dim);font-size:.95rem;line-height:1.8;font-weight:300;max-width:380px;">
+        We're conveniently located in Lagos and welcoming patients every week.
+        Book ahead or walk in — we'll be ready for you.
+      </p>
+      <div class="hours-contact">
+        <div class="hc-item">
+          <div class="hc-icon">📍</div>
+          <div><div class="hc-label">Location</div><div class="hc-val">Lagos, Nigeria</div></div>
+        </div>
+        <div class="hc-item">
+          <div class="hc-icon">📞</div>
+          <div><div class="hc-label">Phone</div><div class="hc-val">+234 000 000 0000</div></div>
+        </div>
+        <div class="hc-item">
+          <div class="hc-icon">✉️</div>
+          <div><div class="hc-label">Email</div><div class="hc-val">info@kintheleyes.com</div></div>
+        </div>
+        <div class="hc-item" style="border:none">
+          <div class="hc-icon">📱</div>
+          <div><div class="hc-label">WhatsApp</div><div class="hc-val">+234 000 000 0000</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="hours-schedule reveal">
+      <div class="h-row">
+        <span class="h-day">Monday – Friday</span>
+        <span class="h-time open">8:00 AM – 6:00 PM</span>
+      </div>
+      <div class="h-row">
+        <span class="h-day">Saturday</span>
+        <span class="h-time open">9:00 AM – 4:00 PM</span>
+      </div>
+      <div class="h-row">
+        <span class="h-day">Sunday</span>
+        <span class="h-time closed">Closed</span>
+      </div>
+      <div class="h-row">
+        <span class="h-day">Public Holidays</span>
+        <span class="h-time open">10:00 AM – 2:00 PM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section class="appointment" id="appointment">
+  <div class="appt-inner">
+    <div class="appt-top reveal">
+      <h2>BOOK AN<br/>APPOINTMENT</h2>
+      <p>Fill in your details and we'll confirm your slot within 24 hours.</p>
+    </div>
+    <div class="form-grid reveal">
+      <div class="fg"><label>Full Name</label><input type="text" placeholder="e.g. Amaka Johnson"/></div>
+      <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+234 xxx xxxx xxx"/></div>
+      <div class="fg"><label>Email Address</label><input type="email" placeholder="your@email.com"/></div>
+      <div class="fg"><label>Preferred Date</label><input type="date"/></div>
+      <div class="fg full"><label>Service Required</label>
+        <select>
+          <option>— Select a Service —</option>
+          <option>Comprehensive Eye Exam</option>
+          <option>Prescription Eyewear</option>
+          <option>Glaucoma Screening</option>
+          <option>Retinal Examination</option>
+          <option>Paediatric Eye Care</option>
+          <option>Dry Eye Management</option>
+          <option>Other / Not Sure</option>
+        </select>
+      </div>
+      <div class="fg full"><label>Additional Notes</label>
+        <textarea placeholder="Any symptoms, concerns, or special requests..."></textarea>
+      </div>
+      <div class="form-submit-row">
+        <button class="submit-btn">Submit Appointment Request →</button>
+        <p class="form-note">We respond within 24 hours.<br/>Your information is kept private.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="faq-header reveal">
+      <h2>QUESTIONS<br/>ANSWERED</h2>
+      <p>Everything you need to know before your visit.</p>
+    </div>
+    <div class="reveal">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Do I need a referral to book?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">No referral is needed. You can book directly through our website, call us, or walk in during our opening hours. We welcome all patients.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">How long does a full eye exam take?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">A comprehensive examination typically takes 30–45 minutes. If additional tests such as retinal imaging or dilation are needed, allow up to 90 minutes.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Can children be treated here?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">Absolutely. We provide specialist paediatric eye care for children from infancy. Early detection of vision problems is critical for healthy development.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Can I collect glasses on the same day?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">Many standard prescriptions are available for same-day or next-day collection. Complex prescriptions or specialist lenses may require a few additional days.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">How often should I have my eyes checked?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">We recommend annual eye examinations for all adults. Children, patients with diabetes, or those with existing eye conditions may need more frequent visits.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo-text">Kinthel Eye Clinic</div>
+      <p>Precision vision care for Lagos and beyond. Because how you see the world changes everything.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#">Eye Examination</a>
+      <a href="#">Prescription Eyewear</a>
+      <a href="#">Glaucoma Screening</a>
+      <a href="#">Retinal Care</a>
+      <a href="#">Paediatric Care</a>
+    </div>
+    <div class="footer-col">
+      <h4>Clinic</h4>
+      <a href="#">About Us</a>
+      <a href="#">Our Team</a>
+      <a href="#">Opening Hours</a>
+      <a href="#">Book Appointment</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="#">📍 Lagos, Nigeria</a>
+      <a href="#">📞 +234 000 000 0000</a>
+      <a href="#">✉️ info@kintheleyes.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Kinthel Eye Clinic. All rights reserved.</span>
+    <span>Built by <span class="built">UD_VELOPS</span></span>
+  </div>
+</footer>
+
+<script>
+/* ── Custom Cursor ── */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx+'px'; cursor.style.top = my+'px';
+});
+(function animRing(){
+  rx += (mx-rx)*.12; ry += (my-ry)*.12;
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.svc-card,.faq-q').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.width='20px'; cursor.style.height='20px';
+    ring.style.width='60px'; ring.style.height='60px';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.width='12px'; cursor.style.height='12px';
+    ring.style.width='40px'; ring.style.height='40px';
+  });
+});
+
+/* ── Particle canvas ── */
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+resize(); window.addEventListener('resize',resize);
+
+class Particle {
+  constructor(){this.reset();}
+  reset(){
+    this.x=Math.random()*W; this.y=Math.random()*H;
+    this.size=Math.random()*1.5+0.3;
+    this.vx=(Math.random()-.5)*.3; this.vy=(Math.random()-.5)*.3;
+    this.alpha=Math.random()*.5+.1;
+    this.hue=Math.random()<.7?190:210;
+  }
+  update(){
+    this.x+=this.vx; this.y+=this.vy;
+    if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset();
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fillStyle=`hsla(${this.hue},100%,70%,${this.alpha})`;
+    ctx.fill();
+  }
+}
+for(let i=0;i<120;i++) particles.push(new Particle());
+
+// Connection lines
+function drawConnections(){
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x;
+      const dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){
+        ctx.beginPath();
+        ctx.strokeStyle=`rgba(0,200,224,${(1-d/120)*.06})`;
+        ctx.lineWidth=.5;
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+}
+(function animParticles(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{p.update();p.draw();});
+  drawConnections();
+  requestAnimationFrame(animParticles);
+})();
+
+/* ── Scroll Reveal ── */
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+},{threshold:0.12});
+reveals.forEach(r=>observer.observe(r));
+
+/* ── FAQ toggle ── */
+function toggleFaq(el){
+  const item=el.closest('.faq-item');
+  document.querySelectorAll('.faq-item.open').forEach(i=>{ if(i!==item) i.classList.remove('open'); });
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>
